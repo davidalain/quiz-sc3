@@ -1,0 +1,56 @@
+/* Quiz ao vivo · painel do professor (lista, telão, respostas, estatísticas). */
+body.painel { padding-block: 16px 32px; }
+.topo.largo, .painel main { max-width: 1280px; }
+.painel main { margin: 0 auto; }
+.painel .cartao { max-width: none; }
+.abas { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.abas a, .abas .link { font: inherit; font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 6px 12px; border-radius: 10px; background: none; border: 0; cursor: pointer; }
+.abas a.ativa { background: var(--accent); color: var(--accent-fg); }
+a.botao { display: inline-block; text-decoration: none; }
+.botao.pequeno { padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+.botao.perigo { border-color: var(--erro); color: var(--erro); background: transparent; }
+.botao.verde { border-color: var(--ok); background: var(--ok); color: #fff; }
+.login { max-width: 420px; margin: 40px auto; }
+.login input[type="email"], .login input[type="password"] { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--borda); background: var(--bg); color: var(--fg); }
+
+/* lista */
+.aula { margin-top: 22px; }
+.aula h2 { font-size: 20px; }
+.linha-quiz { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 16px; align-items: center; padding: 12px 14px; border: 2px solid var(--borda); border-radius: 14px; margin-bottom: 8px; background: var(--surface); }
+.linha-quiz .nome b { color: var(--accent); }
+.linha-quiz .info { font-size: 14px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.linha-quiz .botoes { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 760px) { .linha-quiz { grid-template-columns: 1fr; } .linha-quiz .botoes { justify-content: flex-start; } }
+
+/* telão */
+.telao { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .telao { grid-template-columns: 1fr; } }
+.telao .lado { position: sticky; top: 12px; display: grid; gap: 14px; justify-items: center; text-align: center; }
+.qr { background: #fff; padding: 12px; border-radius: 16px; width: 100%; max-width: 360px; }
+.qr svg { display: block; width: 100%; height: auto; }
+.endereco { font-family: var(--mono); font-size: 15px; word-break: break-all; color: var(--fg); }
+.contador-grande strong { display: block; font-size: 72px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.contador-grande span { color: var(--muted); }
+.telao .botoes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.telao h1 { font-size: clamp(28px, 3vw, 40px); }
+.telao .pergunta h2 { font-size: clamp(18px, 1.6vw, 24px); }
+.telao .barra-alt { font-size: clamp(15px, 1.3vw, 19px); }
+.oculto { padding: 30px; text-align: center; border: 2px dashed var(--borda); border-radius: 14px; color: var(--muted); margin-top: 18px; }
+.navega { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.telao-cheio .topo { display: none; }
+
+/* respostas e estatísticas */
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0 16px; }
+.filtros select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--borda); background: var(--surface); color: var(--fg); }
+.tabela-rolagem { overflow-x: auto; }
+table.dados { border-collapse: collapse; width: 100%; font-size: 15px; }
+table.dados th, table.dados td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+table.dados th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+table.dados td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.l-certa { color: var(--ok); font-weight: 700; }
+.l-errada { color: var(--erro); font-weight: 700; }
+.pct-barra { display: inline-block; width: 90px; height: 8px; border-radius: 99px; background: var(--borda); vertical-align: middle; margin-right: 8px; overflow: hidden; }
+.pct-barra i { display: block; height: 100%; background: var(--ok); }
+.pct-barra.baixo i { background: var(--erro); }
+.painel h3 { margin: 26px 0 10px; font-size: 18px; }
+.vazio { color: var(--muted); padding: 18px 0; }

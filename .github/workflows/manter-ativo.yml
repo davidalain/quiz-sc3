@@ -1,0 +1,19 @@
+# Faz uma leitura simples no Supabase duas vezes por semana, para o projeto gratuito não pausar
+# por inatividade (o Supabase pausa depois de 7 dias sem uso). Usa só a chave pública do config.js.
+name: Manter o Supabase ativo
+on:
+  schedule:
+    - cron: '0 12 * * 1,4'   # segundas e quintas, 9 h de Brasília
+  workflow_dispatch:
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ler a tabela quizzes
+        run: |
+          URL=$(sed -n "s/.*supabaseUrl: *'\([^']*\)'.*/\1/p" config.js)
+          CHAVE=$(sed -n "s/.*supabaseAnonKey: *'\([^']*\)'.*/\1/p" config.js)
+          if [ -z "$URL" ] || [ -z "$CHAVE" ]; then echo "config.js ainda sem o Supabase"; exit 0; fi
+          curl -fsS "$URL/rest/v1/quizzes?select=id&limit=1" -H "apikey: $CHAVE"
+          echo

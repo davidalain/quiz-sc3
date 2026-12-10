@@ -1,0 +1,45 @@
+/* Quiz ao vivo · complementos ao quiz.css (página do aluno e painel do professor). */
+.selo { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.selo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.selo.aguardando { color: var(--muted); background: var(--accent-soft); }
+.selo.aberto { color: var(--ok); background: var(--ok-soft); }
+.selo.aberto::before { animation: pisca 1.2s ease-in-out infinite; }
+.selo.encerrado { color: var(--erro); background: var(--erro-soft); }
+.selo.offline { color: var(--laranja); background: var(--accent-soft); }
+@keyframes pisca { 50% { opacity: .25; } }
+
+.faixa { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 12px; background: var(--accent-soft); margin: 16px 0 4px; font-size: 15px; }
+.faixa.ok { background: var(--ok-soft); color: var(--ok); font-weight: 600; }
+.faixa.fechado { background: var(--erro-soft); color: var(--erro); font-weight: 600; }
+.faixa.carregando::before { flex: none; }
+
+.pergunta { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--borda); }
+.pergunta h2 { font-size: 18px; line-height: 1.45; font-weight: 600; }
+.pergunta h2 b { color: var(--accent); }
+.pergunta .opcoes { margin-top: 12px; gap: 8px; }
+.pergunta .opcao { font-size: 16px; line-height: 1.4; }
+
+.barras { display: grid; gap: 7px; margin-top: 12px; }
+.barra-alt { border: 2px solid var(--borda); border-radius: 12px; padding: 8px 10px 10px; display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 8px; align-items: start; font-size: 15px; line-height: 1.35; }
+.barra-alt .trilho { grid-column: 1 / -1; height: 10px; border-radius: 99px; background: var(--borda); overflow: hidden; margin-top: 4px; }
+.barra-alt .trilho > i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--accent); transition: width .5s ease; }
+.barra-alt .letra { font-weight: 700; color: var(--accent); }
+.barra-alt .pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.barra-alt .minha { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--azul); }
+.barra-alt.sua { border-color: var(--azul); }
+.barra-alt.sua .trilho > i { background: var(--azul); }
+.barra-alt.certa { border-color: var(--ok); background: var(--ok-soft); }
+.barra-alt.certa .trilho > i { background: var(--ok); }
+.barra-alt.certa .letra { color: var(--ok); }
+.barra-alt.errada-sua { border-color: var(--erro); background: var(--erro-soft); }
+.barra-alt.errada-sua .trilho > i { background: var(--erro); }
+.nota-turma { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.selo-acerto { font-size: 14px; font-weight: 700; margin-left: 6px; white-space: nowrap; }
+.selo-acerto.sim { color: var(--ok); }
+.selo-acerto.nao { color: var(--erro); }
+.placar { margin: 18px 0 4px; }
+.botao.largo { width: 100%; margin-top: 22px; }
+@media (prefers-reduced-motion: reduce) {
+  .selo.aberto::before { animation: none; }
+  .barra-alt .trilho > i { transition: none; }
+}
