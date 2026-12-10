@@ -5,6 +5,6 @@
                     o banco só deixa ler e gravar o que as regras do esquema.sql permitem. */
 window.QUIZ_CONFIG = {
   endpoint: '',
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://urturoszfqwvrgoxofqx.supabase.co',
+  supabaseAnonKey: 'sb_publishable_7nAYftxVkBc8lOMZHvaqmw_YNzAuHOg'
 };
